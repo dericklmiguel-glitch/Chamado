@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechServices - Portal de Atendimento</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Cabeçalho Principal -->
+  <header class="main-header">
+    <div class="header-left">
+      <div class="logo-box">
+        <i class="fa-solid fa-shapes"></i>
+      </div>
+      <div class="logo-text">
+        <span class="brand-name">TechServices</span>
+        <span class="brand-sub">SUPORTE</span>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <button class="nav-btn active" data-target="sec-abrir">Abrir Chamado</button>
+      <button class="nav-btn" data-target="sec-meus">Meus Chamados</button>
+      <button class="nav-btn" data-target="sec-faq">FAQ</button>
+    </nav>
+
+    <div class="header-right">
+      <i class="fa-regular fa-bell icon-btn"></i>
+      <i class="fa-regular fa-user icon-btn"></i>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SEÇÃO 1: ABRIR CHAMADO -->
+    <section id="sec-abrir" class="page-section active">
+      <div class="hero-container">
+        <div class="hero-left">
+          <span class="badge-v3">• PORTAL DE ATENDIMENTO — v3.0</span>
+          <h1>Suporte técnico<br>rápido e rastreável.</h1>
+          <p class="hero-subtitle">Abra, acompanhe e resolva seus chamados de TI em um único lugar. Nosso time está disponível 24/7 para garantir a continuidade das suas operações.</p>
+          
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="document.getElementById('form-chamado').scrollIntoView({behavior: 'smooth'})">
+              <i class="fa-solid fa-plus"></i> Abrir chamado
+            </button>
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" placeholder="Buscar chamado">
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">12.847</span>
+              <span class="stat-label">Chamados resolvidos</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">&lt; 2h</span>
+              <span class="stat-label">Tempo médio de resposta</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">97,3%</span>
+              <span class="stat-label">Satisfação dos usuários</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right-cards">
+          <div class="category-card" data-category="Hardware">
+            <i class="fa-regular fa-desktop"></i>
+            <div>
+              <h3>Hardware</h3>
+              <p>Equipamentos e periféricos</p>
+            </div>
+            <span class="arrow">→</span>
+          </div>
+          <div class="category-card" data-category="Software">
+            <i class="fa-solid fa-code"></i>
+            <div>
+              <h3>Software</h3>
+              <p>Sistemas e aplicações</p>
+            </div>
+            <span class="arrow">→</span>
+          </div>
+          <div class="category-card" data-category="Rede">
+            <i class="fa-solid fa-wifi"></i>
+            <div>
+              <h3>Rede</h3>
+              <p>Conectividade e VPN</p>
+            </div>
+            <span class="arrow">→</span>
+          </div>
+          <div class="category-card" data-category="Segurança">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+              <h3>Segurança</h3>
+              <p>Acessos e Incidentes</p>
+            </div>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout do Formulário -->
+      <div class="form-layout">
+        <div class="form-main-card">
+          <h2>Novo chamado de suporte</h2>
+          <p class="section-desc">Preencha o formulário com o máximo de detalhes para agilizar o atendimento.</p>
+
+          <form id="form-chamado" class="custom-form">
+            <!-- 01 IDENTIFICAÇÃO -->
+            <div class="form-step">
+              <span class="step-title">01 — IDENTIFICAÇÃO</span>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="nome">Nome completo <span class="required">*</span></label>
+                  <input type="text" id="nome" placeholder="Ana Souza" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">E-mail corporativo <span class="required">*</span></label>
+                  <input type="email" id="email" placeholder="ana.souza@empresa.com.br" required>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="telefone">Telefone / Ramal</label>
+                  <input type="text" id="telefone" placeholder="(11) 99999-0000">
+                </div>
+              </div>
+            </div>
+
+            <!-- 02 CLASSIFICAÇÃO -->
+            <div class="form-step">
+              <span class="step-title">02 — CLASSIFICAÇÃO</span>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="categoria">Categoria <span class="required">*</span></label>
+                  <select id="categoria" required>
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Rede">Rede</option>
+                    <option value="Segurança">Segurança</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="prioridade">Prioridade <span class="required">*</span></label>
+                  <select id="prioridade" required>
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="Baixa">Baixa</option>
+                    <option value="Média">Média</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Crítica">Crítica</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03 DESCRIÇÃO DO PROBLEMA -->
+            <div class="form-step">
+              <span class="step-title">03 — DESCRIÇÃO DO PROBLEMA</span>
+              <div class="form-group">
+                <label for="assunto">Assunto <span class="required">*</span></label>
+                <input type="text" id="assunto" placeholder="Ex: VPN não conecta após atualização" required>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="descricao">Descrição detalhada <span class="required">*</span></label>
+                  <span class="char-count" id="char-counter">0 / 20 min</span>
+                </div>
+                <textarea id="descricao" rows="4" placeholder="Descreva o problema com detalhes: quando começou, quais mensagens de erro aparecem..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Anexo (print, log, arquivo)</label>
+                <div class="file-dropzone" id="dropzone">
+                  <i class="fa-solid fa-paperclip"></i>
+                  <span>Clique para selecionar ou arraste o arquivo</span>
+                  <small>PNG, JPG, PDF, LOG, TXT ou ZIP — máx. 10 MB</small>
+                  <input type="file" id="file-input" hidden>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <span class="req-info"><span class="required">*</span> Campos obrigatórios</span>
+              <button type="submit" class="btn-primary-large">
+                <i class="fa-solid fa-plus"></i> Abrir chamado
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Coluna Lateral -->
+        <div class="form-sidebar">
+          <div class="sidebar-card">
+            <h4>SLA DE ATENDIMENTO</h4>
+            <ul class="sla-list">
+              <li><span class="badge-tag critia">Crítica</span> <span>1 hora</span></li>
+              <li><span class="badge-tag alta">Alta</span> <span>4 horas</span></li>
+              <li><span class="badge-tag media">Média</span> <span>1 dia útil</span></li>
+              <li><span class="badge-tag baixa">Baixa</span> <span>3 dias úteis</span></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card blue-border">
+            <div class="card-icon-title">
+              <i class="fa-solid fa-headset"></i>
+              <span>URGÊNCIA?</span>
+            </div>
+            <p>Para incidentes críticos que afetam toda a operação, ligue agora.</p>
+            <strong class="phone-number">(11) 3000-0000</strong>
+            <small class="sub-text">Disponível 24 horas / 7 dias</small>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>DICAS PARA UM BOM CHAMADO</h4>
+            <ol class="tips-list">
+              <li><span>01</span> Descreva o erro exato que aparece na tela</li>
+              <li><span>02</span> Informe desde quando o problema ocorre</li>
+              <li><span>03</span> Diga se outros usuários são afetados</li>
+              <li><span>04</span> Anexe prints ou logs se possível</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: MEUS CHAMADOS -->
+    <section id="sec-meus" class="page-section">
+      <div class="section-header-text">
+        <h2>Meus chamados</h2>
+        <p>Acompanhe o status de todos os seus chamados abertos e histórico.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card blue">
+          <span class="kpi-num" id="kpi-abertos">1</span>
+          <span class="kpi-label">Abertos</span>
+        </div>
+        <div class="kpi-card yellow">
+          <span class="kpi-num" id="kpi-andamento">1</span>
+          <span class="kpi-label">Em andamento</span>
+        </div>
+        <div class="kpi-card green">
+          <span class="kpi-num" id="kpi-resolvidos">2</span>
+          <span class="kpi-label">Resolvidos</span>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-input-wrapper flex-1">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-tickets" placeholder="Buscar por ID ou assunto...">
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="Aberto">Abertos</button>
+          <button class="filter-btn" data-filter="Em andamento">Em andamento</button>
+          <button class="filter-btn" data-filter="Resolvido">Resolvidos</button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="tickets-table">
+          <thead>
+            <tr>
+              <th>PROTOCOLO</th>
+              <th>ASSUNTO</th>
+              <th>CATEGORIA</th>
+              <th>PRIORIDADE</th>
+              <th>STATUS</th>
+              <th>ATUALIZADO</th>
+            </tr>
+          </thead>
+          <tbody id="tickets-tbody">
+            <!-- Renderizado dinamicamente via JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer-info" id="table-count">0 chamados exibidos</div>
+    </section>
+
+    <!-- SEÇÃO 3: FAQ -->
+    <section id="sec-faq" class="page-section">
+      <div class="section-header-text">
+        <h2>Perguntas frequentes</h2>
+        <p>Respostas rápidas para as dúvidas mais comuns sobre o processo de atendimento.</p>
+      </div>
+
+      <div class="faq-layout">
+        <div class="faq-accordion-list">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Qual é o prazo para resposta de um chamado?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-body">
+              <p>O tempo de resposta depende da prioridade atribuída: Crítica (1 hora), Alta (4 horas), Média (1 dia útil) e Baixa (3 dias úteis).</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Como defino a prioridade do meu chamado?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Selecione <strong>Crítica</strong> para paradas totais do sistema, <strong>Alta</strong> para bloqueios parciais, <strong>Média</strong> para problemas sem urgência imediata e <strong>Baixa</strong> para pequenas dúvidas ou solicitações gerais.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Posso adicionar mais informações após abrir o chamado?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Sim. Acesse a aba "Meus Chamados", clique no protocolo correspondente para abrir os detalhes e inclua novos comentários ou arquivos anexos.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>O que acontece se eu não responder à solicitação do suporte?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Se o suporte solicitar mais detalhes e não houver resposta dentro de 5 dias úteis, o chamado será encerrado automaticamente por inatividade.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Como acompanho o andamento do meu chamado?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Você pode acompanhar pelo painel na aba "Meus Chamados" ou ver as atualizações enviadas automaticamente para o seu e-mail cadastrado.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-sidebar">
+          <div class="sidebar-card help-box">
+            <div class="help-icon"><i class="fa-regular fa-circle-question"></i></div>
+            <h3>Não encontrou sua resposta?</h3>
+            <p>Nossa equipe está disponível 24/7 para ajudar com qualquer dúvida sobre o portal de atendimento.</p>
+
+            <div class="help-link-card">
+              <i class="fa-regular fa-file-lines"></i>
+              <div>
+                <strong>Base de conhecimento</strong>
+                <small>kb.techservices.com.br</small>
+              </div>
+            </div>
+
+            <div class="help-link-card">
+              <i class="fa-solid fa-headset"></i>
+              <div>
+                <strong>Central de atendimento</strong>
+                <small>(11) 3000-0000</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Confirmação de Chamado -->
+  <div class="modal-overlay" id="modal-sucesso">
+    <div class="modal-card">
+      <div class="modal-icon-success">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3>Chamado Aberto!</h3>
+      <p>Sua solicitação foi registrada com sucesso e já está na fila de atendimento da nossa equipe de TI.</p>
+
+      <div class="ticket-code-box">
+        <span id="modal-protocolo">TK-0000</span>
+        <button class="btn-copy" id="btn-copy-protocol" title="Copiar protocolo">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-ver-chamados" style="justify-content: center;">
+          Ver Meus Chamados
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- RODAPÉ PRINCIPAL -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-text">
+          <span class="brand-name">TechServices</span>
+          <span class="brand-sub">SUPORTE</span>
+        </div>
+        <p>Plataforma centralizada de atendimento de TI para suporte rápido, transparente e eficiente.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>NAVEGAÇÃO</h4>
+        <ul>
+          <li><a href="#" class="nav-link-trigger" data-target="sec-abrir">Abrir Chamado</a></li>
+          <li><a href="#" class="nav-link-trigger" data-target="sec-meus">Meus Chamados</a></li>
+          <li><a href="#" class="nav-link-trigger" data-target="sec-faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTATO</h4>
+        <ul>
+          <li><p><i class="fa-solid fa-phone"></i> (11) 3000-0000</p></li>
+          <li><p><i class="fa-solid fa-envelope"></i> suporte@techservices.com.br</p></li>
+          <li><p><i class="fa-solid fa-location-dot"></i> São Paulo, SP — Brasil</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 TechServices. Todos os direitos reservados.</span>
+      <span>Status do Sistema: <strong style="color: var(--resolvido-color);">• Operacional</strong></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
